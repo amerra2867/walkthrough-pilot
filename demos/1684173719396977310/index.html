@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lake Union House · Seattle | Interactive property tour</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f8f5ed;--ink:#27291f;--gold:#e7bc7e;--pad:clamp(22px,4vw,78px);--rail:clamp(148px,19vh,204px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px Arial,Helvetica,sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #f7b44f;outline-offset:3px}
+button,a,.row{display:flex;align-items:center;justify-content:center;gap:10px}
+button,a{transition:background .2s,color .2s,box-shadow .2s}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+.serif,h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;margin:0}
+.micro{font-size:10px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase}
+#stage{position:relative;isolation:isolate;height:calc(100svh - var(--rail));min-height:510px;background:#28251e;color:white;overflow:hidden}
+#view,.layer,.layer img,.layer canvas,#stage:after{position:absolute;inset:0;width:100%;height:100%}
+#view{cursor:grab;touch-action:none;user-select:none;perspective:1300px;overflow:hidden;z-index:-2}
+#view:active{cursor:grabbing}
+.layer{transform-style:preserve-3d;pointer-events:none}
+.layer img{object-fit:cover}
+#stage:after{content:"";pointer-events:none;z-index:-1;background:linear-gradient(180deg,#120e08a8,transparent 25%,transparent 51%,#100d0959 68%,#100d09df 100%),linear-gradient(40deg,#0f100d66,transparent 44%)}
+header,.base,.railhead{display:flex;align-items:center;justify-content:space-between}
+header{padding:30px var(--pad)}
+.brand{gap:15px;text-shadow:0 2px 10px #0006}
+.brand svg{width:46px;height:50px;stroke-width:1.35}
+.brand .serif{font-size:29px;letter-spacing:-1px}
+.brand .micro{margin-top:5px;font-size:9px;letter-spacing:2.7px}
+.round,.pill{border-radius:50px;height:46px;border:1px solid #ffffff80;background:#18181050;backdrop-filter:blur(15px)}
+.round{width:46px;flex:none}
+.pill{padding:0 21px;font-size:13px;font-weight:600}
+.round:hover,.pill:hover{background:#343226c9}
+#hot{position:absolute;left:45%;top:46%;transform:translate(-50%,-50%);flex-direction:column;gap:12px;transition:left .45s,top .45s}
+#hot i{border-radius:50%;width:39px;height:39px;background:var(--paper);display:grid;place-items:center;color:#342f23;box-shadow:0 0 0 6px #ffffff42,0 0 0 7px #fffc,0 3px 15px #0006;transition:transform .25s}
+#hot:hover i{transform:scale(1.14)}
+#hot span{background:#15150fd6;padding:8px 14px;border-radius:30px;font-size:12px;font-weight:500;white-space:nowrap}
+.base{position:absolute;bottom:36px;left:var(--pad);right:var(--pad);align-items:end;pointer-events:none}
+.base button{pointer-events:auto}
+.eyebrow{display:flex;align-items:center;gap:12px;color:#fae1b9}
+.eyebrow:before{content:"";height:1px;width:32px;background:var(--gold)}
+h1{font-size:clamp(52px,5.3vw,85px);letter-spacing:-.045em;line-height:1.04;margin:12px 0 22px;text-shadow:0 2px 20px #0003}
+.actions{justify-content:start}
+#play{height:50px;background:var(--paper);color:#27291f;padding:0 24px;gap:12px;font-size:14px}
+#play:hover{background:#ffdfae}
+#play svg{fill:currentColor;stroke:none;width:16px}
+#caption{max-width:min(560px,55vw);font-size:16px;line-height:1.5;margin:-6px 0 20px;text-shadow:0 1px 6px black}
+.paging{gap:12px}
+#count{font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:1px;margin-right:8px}
+#count b{font-weight:400;color:#fff9;padding:0 8px}
+.paging svg{width:23px;height:23px}
+#hint{position:absolute;bottom:51px;left:50%;transform:translateX(-50%);font-size:12px;text-shadow:0 1px 5px black;pointer-events:none}
+#hint svg{width:17px}
+#track{position:absolute;bottom:0;width:100%;background:#fff4;height:4px}
+#bar{height:100%;background:var(--gold);transform-origin:left}
+nav{height:var(--rail);padding:0 var(--pad) 22px;display:flex;flex-direction:column}
+.railhead{height:36%;flex:none;min-height:46px}
+.railhead button{font-size:12px;gap:7px;font-weight:600}
+.railhead svg{width:17px}
+#rooms{display:grid;gap:clamp(10px,1.2vw,24px);grid-template-columns:repeat(6,1fr);flex:1;min-height:0}
+.card{position:relative;isolation:isolate;overflow:hidden;border-radius:10px;color:white;justify-content:flex-start;align-items:end;padding:14px 15px;font-weight:500;font-size:clamp(12px,1vw,16px);text-shadow:0 1px 5px #000}
+.card img,.card:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.card:after{content:"";background:linear-gradient(transparent 20%,#0e0c08df);z-index:-1}
+.card:hover img{transform:scale(1.07)}
+.card[aria-current=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px #996528}
+.card[aria-current=true]:before{content:"";position:absolute;top:12px;left:14px;background:white;width:7px;height:7px;box-shadow:0 0 0 4px #fff5;border-radius:50%}
+dialog{border:none;background:var(--paper);color:var(--ink);padding:32px;width:min(458px,100%);max-width:100vw;max-height:100dvh;box-shadow:0 12px 60px #0004}
+dialog::backdrop{background:#16150f78;backdrop-filter:blur(5px)}
+dialog .round{background:transparent;border-color:#29291f40;width:38px;height:38px}
+dialog .round:hover{background:#e8e3d9}
+#property{margin:0 0 0 auto;height:100dvh}
+dialog .railhead{height:auto}
+h2{font-size:37px;line-height:1.09;letter-spacing:-1.2px;margin:24px 0 16px}
+.location{justify-content:start;color:#625237;font-weight:600}
+.location strong{margin-left:auto}
+.specs{border-block:1px solid #dcd6c8;margin:24px 0;padding:19px 0;justify-content:space-around}
+.specs span{text-align:center;font-size:12px}
+.specs b{display:block;font:28px Georgia;margin-bottom:4px}
+dialog p{line-height:1.65;font-size:15px}
+#property img{width:100%;height:clamp(125px,20vh,200px);object-fit:cover;border-radius:9px;margin-top:18px}
+.book{background:#344637;border-radius:40px;height:51px;color:white;text-decoration:none;margin:25px 0}
+.book:hover{background:#495e48}
+footer,footer a{font-size:11px;text-align:center;color:#686658;line-height:2}
+#map{border-radius:18px}
+#plan{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:70px 96px 85px;gap:3px;margin:24px 0;background:#837960;padding:3px}
+#plan button{background:#f5efdf;font-size:12px;padding:7px;flex-direction:column}
+#plan button:first-child{grid-area:2/1/3/3}
+#plan button:nth-child(2){grid-area:2/3}
+#plan button:nth-child(3){grid-area:3/1}
+#plan button:nth-child(4){grid-area:3/2}
+#plan button:nth-child(5){grid-area:3/3}
+#plan button:last-child{grid-area:1/1/2/4}
+#plan button[aria-current=true]{background:#364737;color:white}
+#plan button:hover{background:#ddbf8c;color:#28251e}
+#map p{font-size:13px}
+@media(max-width:960px){
+ #hint{display:none}
+ #rooms{display:flex;overflow:auto;margin:0 calc(-1 * var(--pad)) -8px;padding:6px var(--pad) 8px;scrollbar-width:none}
+ .card{flex:none;width:155px}
+}
+@media(max-width:650px){
+ :root{--rail:151px;--pad:19px}
+ header{padding-top:21px}
+ .brand{gap:8px}.brand svg{width:31px;height:37px}.brand .serif{font-size:21px;letter-spacing:-.7px}.brand .micro{font-size:7px;letter-spacing:2px}
+ .round,.pill{height:40px}.round{width:40px}
+ #details{font-size:0;width:40px;padding:0;gap:0}
+ .base{bottom:25px;display:block}
+ h1{font-size:clamp(32px,9.8vw,50px);margin:11px 0 22px}
+ #play{font-size:12px;height:44px;padding:0 15px;gap:7px}
+ .paging{position:absolute;right:0;bottom:2px;gap:7px}
+ .paging{position:static;margin-left:auto}
+ .base{display:flex}
+ .base>div:first-child{width:100%}
+ .paging{width:0;justify-content:end;padding-bottom:2px}
+ #count{position:absolute;right:0;top:0;white-space:nowrap;font-size:11px;margin:0}
+ #caption{font-size:14px;max-width:100%;margin:0 0 16px}
+ #hot{top:40%!important}
+ nav{padding-bottom:18px}.railhead{height:44px}.card{width:144px;padding:12px}
+ dialog{padding:22px}
+}
+@media(max-width:360px){.actions,.paging{gap:5px}#play{padding:0 10px}.round{width:37px;height:37px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="start" viewBox="0 0 24 24"><path d="M4 2l17 10L4 22z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M4 3h6v18H4zM14 3h6v18h-6z"/></symbol>
+</defs></svg>
+<main>
+<section id="stage" aria-label="Interactive photo walkthrough">
+<div id="view"><div class="layer"><img src="./assets/photo-02.jpg" alt="Living room opening to a covered balcony at sunset"></div></div>
+<header>
+ <div class="brand row">
+ <svg viewBox="0 0 48 50" aria-hidden="true"><path d="M3 41V17L24 3l21 14v24M10 41V21l14-9 14 9v20M17 41V25l7-5 7 5v16M24 20v21M3 46h42"/></svg>
+ <div><div class="serif">Lake Union House</div><div class="micro">Seattle, Washington</div></div>
+ </div>
+ <div class="row"><button class="pill" id="details" aria-label="Property details"><svg><use href="#info"/></svg>Property details</button>
+ <button class="round" id="full" aria-label="Enter fullscreen"><svg><use href="#expand"/></svg></button></div>
+</header>
+<button id="hot"><i><svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></i><span></span></button>
+<div class="base">
+ <div>
+ <div class="micro eyebrow" id="chapter"></div>
+ <h1 aria-live="polite"></h1>
+ <p id="caption" aria-live="polite" hidden></p>
+ <div class="row actions">
+ <button class="pill" id="play"><svg><use href="#start"/></svg><span>Play narrated tour</span></button>
+ <button class="round" id="mute" aria-label="Mute narration"><svg><use href="#sound"/></svg></button>
+ </div>
+ </div>
+ <div class="row paging"><span id="count"></span>
+ <button class="round" id="prev" aria-label="Previous photo"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+ <button class="round" id="next" aria-label="Next photo"><svg><use href="#arrow"/></svg></button></div>
+</div>
+<div class="row" id="hint"><svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></svg>Drag to look around</div>
+<div id="track" hidden><div id="bar"></div></div>
+</section>
+<nav aria-label="Explore rooms">
+<div class="railhead"><span class="micro">Explore rooms</span><button id="openMap"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 13h5m4 0h9M13 3v6m-3 4v8"/></svg>Tour map</button></div>
+<div id="rooms"></div>
+</nav>
+</main>
+<dialog id="property" aria-labelledby="title">
+<div class="railhead"><span class="micro">Entire home</span><button class="round" aria-label="Close details"><svg><use href="#close"/></svg></button></div>
+<h2 id="title">Curated Design, Sauna &amp; Views + 10 Min to SLU&amp;UW</h2>
+<div class="row location">Seattle, WA · United States <strong>★ 5.0</strong></div>
+<div class="specs row"><span><b>2</b>Bedrooms</span><span><b>2</b>Beds</span><span><b>2.5</b>Baths</span></div>
+<img src="./assets/photo-07.jpg" alt="Seattle skyline from the covered deck">
+<p>Skylights and tall windows bring the treetops into the living room. Step onto the covered decks for panoramic Seattle views, or unwind in the private cedar sauna. The home has two soaking tubs.</p>
+<p>Lake Union is a five-minute walk away. Allow about 15 minutes to walk to Volunteer Park or drive downtown.</p>
+<a class="book" href="mailto:showings@example.com?subject=Private%20showing%20%E2%80%94%20Lake%20Union%20House">Book a private showing <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+<footer><a target="_blank" rel="noopener" href="https://www.airbnb.com/rooms/1684173719396977310">Photos: public Airbnb listing</a>Interactive demo — GPT-6.3 Astra</footer>
+</dialog>
+<dialog id="map" aria-labelledby="maptitle">
+<div class="railhead"><span class="micro" id="maptitle">Tour map</span><button class="round" aria-label="Close map"><svg><use href="#close"/></svg></button></div>
+<div id="plan"></div>
+<p>Choose a space to visit. This diagram shows tour stops, not a measured floor plan.</p>
+<p>Drag or use WASD to look around. Swipe or use ← → for photos and ↑ ↓ for rooms.</p>
+</dialog>
+<script>
+const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0'), src=n=>`./assets/photo-${pad(n)}.jpg`;
+const rooms=[
+ ['Living & Views',[
+ [2,'Living room','Tall windows frame the Space Needle, and a wide opening leads straight to the covered balcony.',45,46,7],
+ [6,'Window seats','From the lounge chairs, you can watch the sun set across Lake Union.',71,43],
+ [7,'Covered balcony','The timber ceiling shelters a front-row seat to the Seattle skyline.',46,47],
+ [12,'Balcony lounge','Facing sofas turn this covered deck into a second sitting room.',52,48]]],
+ ['Kitchen & Dining',[
+ [3,'Kitchen & dining','Warm wood cabinets and a long island define the kitchen without closing it off from the view.',36,55],
+ [18,'Breakfast bar','Three seats line the breakfast bar beneath a row of pendant lights.',68,45],
+ [16,'Open living area','Look past the sink and you can see all the way through to the trees outside.',51,45]]],
+ ['Entry & Sauna Deck',[
+ [1,'Sauna deck','On the entry deck, ferns surround the glass door of a private sauna.',48,48],
+ [20,'Inside the sauna','Cedar lines the curved ceiling and the benches inside.',54,49],
+ [41,'Outdoor seating','Just outside, a sheltered seating area gives you a place to cool down.',34,48]]],
+ ['Bedrooms',[
+ [4,'Primary bedroom','In the primary bedroom, sliding glass doors open onto a sheltered deck.',62,44],
+ [23,'Bedroom storage','Low wooden dressers leave the sightline to the trees clear.',36,45],
+ [24,'Bedroom balcony','The outdoor sofa sits just a few steps from the bed.',51,46],
+ [34,'Second bedroom','The second bedroom pairs warm bedside lighting with full window shades.',55,46]]],
+ ['Baths',[
+ [28,'Double vanity','The primary bath has twin sinks, a long mirror and a glass shower enclosure.',27,46],
+ [10,'Rain shower','Pale tile wraps around the rain shower and bathing area.',32,55],
+ [31,'Soaking tub','A wooden bath tray spans one of the two soaking tubs.',53,47]]],
+ ['Skyline & Exterior',[
+ [21,'Staircase','Wooden steps lead up toward a tall window that draws light into the stairwell.',59,43],
+ [9,'Exterior at dusk','From the street, you can see how the covered decks fit beneath the peaked roofline.',56,42],
+ [38,'Lake Union','We finish at Lake Union, a five-minute walk from the house, with the mountains beyond the water.',49,49]]]
+];
+const photos=rooms.flatMap(([name,list],room)=>list.map(([id,label,text,x,y,target])=>({id,label,text,x,y,target,room})));
+const view=$('#view'),hot=$('#hot'),rail=$('#rooms'),map=$('#map'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let index=0,playing=false,paused=false,finished=false,muted=false,timer,serial=0,panX=0,panY=0,drag=null;
+const synth=window.speechSynthesis,canSpeak=!!(synth&&window.SpeechSynthesisUtterance);
+const clamp=(v,a=-1,b=1)=>Math.max(a,Math.min(b,v));
+const first=r=>photos.findIndex(p=>p.room===r);
+rooms.forEach(([name,list],r)=>{
+ const card=document.createElement('button'),cell=document.createElement('button');
+ const cover=r===5?9:list[0][0];
+ card.className='card';card.innerHTML=`<img src="${src(cover)}" alt="">${name}`;
+ cell.innerHTML=`<small>${pad(r+1)}</small>${name}`;
+ card.onclick=cell.onclick=()=>{if(map.open)map.close();go(first(r),false)};
+ rail.append(card);$('#plan').append(cell);
+});
+// A textured grid bends the near floor and side walls more than the distant focal plane.
+const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+let layer=view.firstElementChild,image=layer.firstElementChild,frame;
+function camera(){
+ cancelAnimationFrame(frame);
+ frame=requestAnimationFrame(()=>{
+ if(!image.naturalWidth||!image.complete)return;
+ const w=view.clientWidth,h=view.clientHeight,iw=image.naturalWidth,ih=image.naturalHeight;
+ const scale=Math.max(w/iw,h/ih),sw=iw*scale,sh=ih*scale;
+ const dx=panX*((sw-w)*.48+w*.045),dy=panY*((sh-h)*.48+h*.045);
+ hot.style.translate=`${dx*.48}px ${dy*.48}px`;
+ if(!panX&&!panY){canvas.remove();image.style.transform='';return}
+ if(motion.matches||!ctx){image.style.transform=`translate(${dx}px,${dy}px) scale(1.12)`;return}
+ const d=Math.min(devicePixelRatio||1,1.6,1920/w);
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+ ctx.setTransform(d,0,0,d,0,0);
+ const cols=36,rows=24;
+ // Inverse projection: sample more of the original at the far edges of the field.
+ function point(i,j){
+ const u=i/cols-.5,v=j/rows-.5;
+ const depth=.52+1.2*u*u+.7*Math.max(0,v);
+ return [iw/2+(u*w/1.14-panX*((sw-w)*.48+w*.046*depth))/scale,
+ ih/2+(v*h/1.14-panY*((sh-h)*.48+h*.046*depth))/scale];
+ }
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+ const [x,y]=point(i,j),[xx,yy]=point(i+1,j+1);
+ ctx.drawImage(image,x,y,xx-x,yy-y,i*w/cols,j*h/rows,w/cols+.65,h/rows+.65);
+ }
+ if(canvas.parentNode!==layer)layer.append(canvas);
+ });
+}
+function show(direction){
+ const p=photos[index],r=p.room,next=photos.find(q=>q.id===p.target)||photos[(index+1)%photos.length];
+ panX=panY=0;hot.style.translate='0 0';
+ if(image.getAttribute('src')!==src(p.id)){
+ const old=layer;
+ layer=document.createElement('div');layer.className='layer';
+ image=new Image();image.onload=camera;image.src=src(p.id);layer.append(image);view.append(layer);
+ if(!motion.matches&&layer.animate){
+ const opts={duration:680,easing:'cubic-bezier(.22,.7,.2,1)',fill:'both'};
+ old.animate([{transform:'none'},{transform:`translateZ(180px) translateX(${-direction*6}%) rotateY(${direction*6}deg)`}],opts).onfinish=()=>old.remove();
+ layer.animate([{opacity:0,transform:`translateZ(-140px) translateX(${direction*9}%) rotateY(${-direction*8}deg)`},{opacity:1,transform:'none'}],opts);
+ }else old.remove();
+ }
+ image.alt=p.label+'. '+p.text;
+ $('#chapter').textContent=`Room ${pad(r+1)} / 06`;
+ $('h1').textContent=rooms[r][0];
+ $('#count').innerHTML=`${pad(index+1)}<b>/</b>20`;
+ $('#count').setAttribute('aria-label',`${p.label}, photo ${index+1} of 20`);
+ hot.style.left=`${innerWidth<650?clamp(p.x,32,68):p.x}%`;hot.style.top=p.y+'%';
+ $('#hot span').textContent=next.label;hot.onclick=()=>go(photos.indexOf(next),false);
+ for(const box of [rail,$('#plan')])Array.from(box.children).forEach((b,i)=>b.setAttribute('aria-current',i===r));
+ const card=rail.children[r];
+ rail.scrollTo({left:card.getBoundingClientRect().left-rail.getBoundingClientRect().left+rail.scrollLeft-(rail.clientWidth-card.offsetWidth)/2,behavior:motion.matches?'instant':'smooth'});
+ const preload=new Image();preload.src=src(photos[(index+1)%20].id);
+ controls();
+}
+function icon(id,name,label){
+ const b=$(id);b.querySelector('use').setAttribute('href','#'+name);b.title=label;b.setAttribute('aria-label',label)
+}
+function controls(){
+ const guided=playing||paused;
+ icon('#play',playing?'pause':'start',playing?'Pause tour':paused?'Resume tour':finished?'Replay tour':'Play narrated tour');
+ $('#play span').textContent=$('#play').title;
+ icon('#mute',muted||!canSpeak?'silent':'sound',!canSpeak?'Captions only':muted?'Unmute narration':'Mute narration');
+ $('#mute').disabled=!canSpeak;
+ $('#caption').hidden=!guided;$('#caption').textContent=photos[index].text;
+ $('#hint').hidden=guided;hot.hidden=guided;$('#track').hidden=!guided&&!finished;
+ $('#bar').style.transform=`scaleX(${finished?1:(index+1)/20})`;
+}
+function stop(){
+ serial++;clearTimeout(timer);if(canSpeak)synth.cancel();
+}
+function narrate(){
+ const token=serial,text=photos[index].text;
+ function advance(){
+ if(token!==serial||!playing)return;
+ if(index===19){stop();playing=false;finished=true;controls()}else go(index+1,true);
+ }
+ const delay=Math.max(4700,text.split(' ').length*415+900);
+ timer=setTimeout(advance,delay);
+ if(!muted&&canSpeak){
+ try{
+ const speech=new SpeechSynthesisUtterance(text);speech.lang='en-US';speech.rate=.96;
+ speech.onstart=()=>{if(token===serial){clearTimeout(timer);timer=setTimeout(advance,delay+6000)}};
+ speech.onend=()=>{if(token===serial){clearTimeout(timer);timer=setTimeout(advance,950)}};
+ speech.onerror=()=>{if(token===serial){clearTimeout(timer);timer=setTimeout(advance,delay)}};
+ synth.speak(speech);
+ }catch{}
+ }
+}
+function go(n,guided=playing){
+ stop();const dir=n<index?-1:1;index=(n+20)%20;
+ playing=guided;paused=finished=false;show(dir);if(playing)narrate();
+}
+$('#play').onclick=()=>{
+ if(playing){stop();playing=false;paused=true;controls()}
+ else go(finished?0:index,true);
+};
+$('#mute').onclick=()=>{muted=!muted;controls();if(playing){stop();narrate()}};
+$('#next').onclick=()=>go(index+1);$('#prev').onclick=()=>go(index-1);
+view.onpointerdown=e=>{
+ if(!e.isPrimary)return;
+ view.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:panX,b:panY,t:performance.now()};
+};
+view.onpointermove=e=>{
+ if(!drag||!e.isPrimary)return;
+ panX=clamp(drag.a+(e.clientX-drag.x)*3/view.clientWidth);
+ panY=clamp(drag.b+(e.clientY-drag.y)*3/view.clientHeight);
+ camera();
+};
+view.onpointerup=e=>{
+ if(!drag||!e.isPrimary)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(e.pointerType!=='mouse'&&Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5&&performance.now()-drag.t<650)go(index-Math.sign(dx));
+ drag=null;
+};
+view.onpointercancel=()=>drag=null;
+view.ondblclick=()=>{panX=panY=0;camera()};
+window.addEventListener('resize',camera);
+document.addEventListener('keydown',e=>{
+ if($('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return;
+ const key=e.key.toLowerCase();
+ if(key==='arrowright'||key==='arrowleft')go(index+(key==='arrowright'?1:-1));
+ else if(key==='arrowup'||key==='arrowdown')go(first((photos[index].room+(key==='arrowup'?5:1))%6),false);
+ else if(['a','d','s','w'].includes(key)){
+ panX=clamp(panX+(key==='a'?.25:key==='d'?-.25:0));
+ panY=clamp(panY+(key==='w'?.25:key==='s'?-.25:0));camera();
+ }else if(key==='escape'){if(document.body.classList.contains('wide'))toggleWide();else go(index,false)}
+ else return;
+ e.preventDefault();
+});
+for(const [id,dialog] of [['#details',$('#property')],['#openMap',map]]){
+ $(id).onclick=()=>{if(playing)$('#play').click();dialog.showModal()};
+ dialog.querySelector('button').onclick=()=>dialog.close();
+ dialog.onclick=e=>{if(e.target===dialog){
+ const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
+ }};
+}
+function toggleWide(){
+ const wide=document.body.classList.toggle('wide');
+ $('nav').hidden=wide;$('#stage').style.height=wide?'100svh':'';
+ icon('#full',wide?'close':'expand',wide?'Exit fullscreen':'Enter fullscreen');camera();
+}
+$('#full').onclick=async()=>{
+ if(document.body.classList.contains('wide'))return toggleWide();
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{toggleWide()}
+};
+document.onfullscreenchange=()=>icon('#full',document.fullscreenElement?'close':'expand',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen');
+window.addEventListener('pagehide',stop);
+show(1);
+</script>
+</body>
+</html>

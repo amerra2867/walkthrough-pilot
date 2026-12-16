@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Astra Walkthroughs — Pilot Portfolio</title>
+<style>
+  :root{--paper:#f3efe7;--ink:#1f241d;--muted:#5d665a;--accent:#3d5a45;--line:rgba(31,36,29,.14);--serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Arial,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(22px,4vw,54px)}
+  header{padding:clamp(46px,7vw,92px) 0 38px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:11px;letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 18px}
+  h1{font:400 clamp(42px,7vw,80px)/.96 var(--serif);letter-spacing:-.035em;margin:0 0 24px;max-width:900px}
+  .lede{font-size:clamp(17px,1.8vw,21px);color:#3b4439;max-width:720px;margin:0 0 24px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12px;letter-spacing:.03em;color:#3f4a3d;background:rgba(255,255,255,.35)}
+  main{padding:52px 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:#fbf9f4;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 50px -34px rgba(22,28,20,.45)}
+  .shot{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#d9d5cc}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .card:hover .shot img{transform:scale(1.025)}
+  .shot span{position:absolute;left:14px;top:14px;background:rgba(20,24,19,.74);color:#fff;font-size:10px;letter-spacing:.13em;text-transform:uppercase;padding:6px 9px;border-radius:999px;backdrop-filter:blur(5px)}
+  .body{padding:20px 20px 18px;display:flex;flex-direction:column;flex:1}
+  .loc{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px}
+  h2{font:400 27px/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
+  .specs{font-size:13px;color:var(--muted);margin:0 0 12px}
+  .desc{font-size:13.5px;color:#3d463c;margin:0 0 18px;flex:1}
+  .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;padding:10px 15px;font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:#2d3729}
+  .note{margin:44px 0 0;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.42);padding:24px 26px}
+  .note h3{font:400 24px/1.1 var(--serif);margin:0 0 10px;letter-spacing:-.01em}
+  .note p{font-size:13.5px;color:#485145;margin:0 0 8px;max-width:920px}
+  .note p:last-child{margin-bottom:0}
+  footer{padding:34px 0 48px;margin-top:44px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+  footer a{text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr;max-width:620px;margin:0 auto}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">GPT-6.3 Astra · Pilot portfolio · December 2026</p>
+    <h1>Listings that move.<br>Walk through them.</h1>
+    <p class="lede">Interactive, narrated property walkthroughs built from public listing photos. Three live demos, each with depth-parallax exploration, room-by-room narration, captions and a schematic room map.</p>
+    <div class="meta">
+      <span class="pill">3 public Airbnb listings</span>
+      <span class="pill">Seattle, WA</span>
+      <span class="pill">Desktop + mobile</span>
+      <span class="pill">Self-contained · no login</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <article class="card">
+      <a class="shot" href="demos/1678446286717603660/index.html" aria-label="Open Mid-Century Retreat walkthrough">
+        <span>Demo 01</span>
+        <img src="shots/1678446286717603660-desktop.png" alt="Mid-Century Retreat walkthrough interface">
+      </a>
+      <div class="body">
+        <div class="loc">Seattle, WA · Entire home</div>
+        <h2>Mid-Century Retreat</h2>
+        <p class="specs">3 bedrooms · 3 beds · 2 baths · ★ 5.0</p>
+        <p class="desc">Remodeled mid-century home with skylights, a stone fireplace and a private deck. Five room zones from living room to outdoor; 20 real listing photos.</p>
+        <div class="actions">
+          <a class="btn primary" href="demos/1678446286717603660/index.html">Open walkthrough ↗</a>
+          <a class="btn" href="https://www.airbnb.com/rooms/1678446286717603660" target="_blank" rel="noopener">Source listing</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="demos/1684173719396977310/index.html" aria-label="Open Lake Union House walkthrough">
+        <span>Demo 02</span>
+        <img src="shots/1684173719396977310-desktop.png" alt="Lake Union House walkthrough interface">
+      </a>
+      <div class="body">
+        <div class="loc">Seattle, WA · Entire home</div>
+        <h2>Lake Union House</h2>
+        <p class="specs">2 bedrooms · 2 beds · 2.5 baths · ★ 5.0</p>
+        <p class="desc">Curated reverse-penthouse with panoramic city views, covered decks and a cedar sauna. Six room zones from living and views to skyline and exterior; 20 real listing photos.</p>
+        <div class="actions">
+          <a class="btn primary" href="demos/1684173719396977310/index.html">Open walkthrough ↗</a>
+          <a class="btn" href="https://www.airbnb.com/rooms/1684173719396977310" target="_blank" rel="noopener">Source listing</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="demos/1813229807321906091/index.html" aria-label="Open Urban Retreat walkthrough">
+        <span>Demo 03</span>
+        <img src="shots/1813229807321906091-desktop.png" alt="Urban Retreat walkthrough interface">
+      </a>
+      <div class="body">
+        <div class="loc">North Queen Anne, Seattle · Entire home</div>
+        <h2>Urban Retreat</h2>
+        <p class="specs">3 bedrooms · 4 beds · 2.5 baths · ★ 5.0</p>
+        <p class="desc">Designer urban townhome with bold art, warm wood and a rooftop deck. Five room zones across living, kitchen, bedrooms, baths and rooftop; 22 real listing photos.</p>
+        <div class="actions">
+          <a class="btn primary" href="demos/1813229807321906091/index.html">Open walkthrough ↗</a>
+          <a class="btn" href="https://www.airbnb.com/rooms/1813229807321906091" target="_blank" rel="noopener">Source listing</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <section class="note">
+    <h3>What's inside each demo</h3>
+    <p><strong>Explore:</strong> move room-to-room with room chips, clickable photo hotspots, a schematic room map, arrow keys or touch swipe; drag or move the mouse for a subtle 3D parallax look-around.</p>
+    <p><strong>Narrate:</strong> press “Play narrated tour” for a room-by-room script with synchronized captions, progress bar, pause/resume, mute and previous/next controls. Narration uses the browser's built-in speech synthesis (voice quality depends on the device); captions work everywhere.</p>
+    <p><strong>Know the listing:</strong> property facts, features, a “Book a private showing” placeholder CTA and a link back to the original public Airbnb listing.</p>
+    <p><strong>Honest scope:</strong> these are photo-based 2.5D walkthroughs with a schematic tour map — not measured 3D scans or architectural floor plans. Photos are from public Airbnb listings; no private data, no login required.</p>
+  </section>
+
+  <section class="note">
+    <h3>Ready-to-post clips</h3>
+    <p><strong>Landscape, 22s</strong> (1440×900) — the narrated tour of Mid-Century Retreat, recorded from the live demo: <a href="video/listing1-tour-18s.mp4">listing1-tour-18s.mp4</a> (3.8 MB)</p>
+    <p><strong>Vertical, 19s</strong> (540×960) — Lake Union House, cut for phones and X: <a href="video/listing2-tour-vertical.mp4">listing2-tour-vertical.mp4</a> (1.0 MB)</p>
+    <p><strong>How they were made:</strong> screen-recorded from the live demos with Patchright, no model-generated video. The free video lanes (Veo 3.1, Seedance) need balance on the OpenCode API account, which is empty, so no synthetic camera-move video yet.</p>
+  </section>
+
+  <footer>
+    <span>Pilot build · 3 demos + 2 clips · interactive walkthroughs generated with GPT-6.3 Astra via OpenCode.</span>
+    <span>Photos © their original Airbnb hosts · <a href="https://www.airbnb.com" target="_blank" rel="noopener">Airbnb</a> · Not affiliated with Airbnb.</span>
+  </footer>
+</main>
+</body>
+</html>
